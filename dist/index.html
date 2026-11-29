@@ -115,20 +115,21 @@ em.hl{font-style:normal;color:var(--accent-ink)}
 /* ===== Quem é a F3: frase que se preenche ao rolar ===== */
 .quem{padding:128px 0 112px}
 .quem h2{max-width:none;margin-bottom:40px}
-.statement{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1.25;letter-spacing:-.02em;max-width:26ch;color:var(--ink)}
+.statement{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.25;letter-spacing:-.02em;max-width:24ch;color:var(--ink)}
 .statement strong{font-weight:800}
-.quem-row{display:grid;gap:48px;margin-top:80px;align-items:center}
-.quem-photo{max-width:360px;width:100%}
+.quem-row{display:grid;gap:48px;margin-top:56px;align-items:start}
+.quem-row .statement{order:-1}
+.quem-photo{max-width:400px;width:100%}
 .quem-photo figure{aspect-ratio:1;border-radius:var(--r-card);overflow:hidden;background:var(--mute);position:relative}
 .quem-photo img{width:100%;height:100%;object-fit:cover}
 .quem-photo figcaption{margin-top:16px;display:grid;gap:2px}
 .quem-photo figcaption b{font-family:var(--font-display);font-size:1.05rem}
 .quem-photo figcaption span{color:var(--ink-soft);font-size:.95rem}
-.quem-row p{color:var(--ink-soft);font-size:1.2rem;line-height:1.7;max-width:46ch}
-@media(min-width:900px){.quem-row{grid-template-columns:auto 1fr;gap:96px}}
+.quem-photo p{color:var(--ink-soft);font-size:1.1rem;line-height:1.7;margin-top:28px}
+@media(min-width:900px){.quem-row{grid-template-columns:minmax(0,400px) 1fr;gap:96px}.quem-row .statement{order:0;padding-top:4px}}
 @supports (animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .statement .sw{color:#BCC4C9;animation:fillw linear both;animation-timeline:view();animation-range:cover calc(12% + var(--i)*.28%) cover calc(30% + var(--i)*.28%)}
+    .statement .sw{color:#C9D0D4;animation:fillw linear both;animation-timeline:view();animation-range:cover calc(6% + var(--i)*.4%) cover calc(58% + var(--i)*.4%)}
     @keyframes fillw{to{color:var(--ink)}}
   }
 }
@@ -300,17 +301,24 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ===== Linhas finas de canto arredondado (como nas artes do Instagram) ===== */
-.deco{position:absolute;z-index:0;width:clamp(200px,30vw,420px);height:auto;pointer-events:none;overflow:visible;color:var(--accent);opacity:.42}
-.deco path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.deco.light{color:#fff;opacity:.6}
-.deco.tr{transform:scaleX(-1)}.deco.bl{transform:scaleY(-1)}.deco.br{transform:scale(-1,-1)}
+/* ===== Linhas diagonais de ponta arredondada (estilo das artes do Instagram) ===== */
+.deco{--wn:110;position:absolute;z-index:0;width:calc(var(--wn)*1px);height:auto;pointer-events:none;overflow:visible;color:var(--accent);opacity:.55}
+.deco path{fill:none;stroke:currentColor;stroke-width:calc(1.7*100/var(--wn));stroke-linecap:round;stroke-linejoin:round}
+.deco.l{left:0}.deco.r{right:0;transform:scaleX(-1)}.deco.b{transform:scaleY(-1)}.deco.r.b{transform:scale(-1,-1)}
+.deco.light{color:#fff;opacity:.7}
+.hero,.quem,.deliver,.porque,.process,.about,.faq,.contact{position:relative;overflow:clip}
 section>.wrap{position:relative;z-index:1}
-.quem,.contact{position:relative;overflow:hidden}
-@media(max-width:700px){.deco{width:58vw;opacity:.32}.deco.light{opacity:.5}.hero .deco.br{display:none}}
+@media(min-width:1500px){.deco{--wn:140}}
+@media(min-width:1700px){.deco{--wn:220}}
+@media(min-width:1900px){.deco{--wn:300}}
+@media(max-width:1329px){.deco{--wn:90}}
+@media(max-width:700px){.deco.rect{display:none}.deco{--wn:56;opacity:.4}.deco.light{opacity:.55}}
 @media(prefers-reduced-motion:no-preference){
-  .js .deco path{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1) var(--dd,.1s)}
+  .js .deco path{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.65,0,.35,1) var(--dd,.1s)}
   .js .deco.in path{stroke-dashoffset:0}
+  .js .deco path.run{stroke-width:calc(2.8*100/var(--wn));stroke-dasharray:.08 .92;stroke-dashoffset:0;opacity:0;transition:opacity 1s 2.6s}
+  .js .deco.in path.run{opacity:1;animation:dcrun 7s linear 2.6s infinite}
+  @keyframes dcrun{to{stroke-dashoffset:-1}}
 }
 </style>
 </head>
@@ -345,7 +353,8 @@ section>.wrap{position:relative;z-index:1}
 <main>
 <!-- ========== HERO ========== -->
 <section class="hero" id="hero">
-  <svg class="deco tl" style="top:96px;left:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg><svg class="deco br" style="top:330px;right:0;--dd:.35s" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
+  <svg class="deco rect l" style="top:230px;--dd:.1s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
+  <svg class="deco chev r" style="top:150px;--dd:.4s" viewBox="0 0 100 200" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 -40 L 90.1 90.1 A 14 14 0 0 1 90.1 109.9 L -40 240"/></svg>
   <div class="wrap">
     <h1 class="sp" data-split>Master em expansão<br class="dbr" /> e <em class="hl">desenvolvimento de parceiros.</em></h1>
     <p class="lead rv" style="--d:.25s">Estrutura, suporte e estratégia para potencializar resultados em operações de consórcio.</p>
@@ -374,22 +383,23 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== QUEM É A F3 ========== -->
 <section class="quem" id="quem-e-f3">
-  <svg class="deco br" style="bottom:40px;right:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
+  <svg class="deco rect r b" style="top:120px;--dd:.1s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
   <div class="wrap">
     <h2 class="sp bar" data-split>Quem é a F3</h2>
-    <p class="statement" id="statement">A F3 é uma operação especializada em <strong>estruturar, desenvolver e acelerar</strong> redes de vendas no mercado de consórcios. Atuamos como Master, oferecendo suporte completo para parceiros que desejam uma operação mais forte, organizada e orientada a performance.</p>
     <div class="quem-row">
       <div class="quem-photo">
         <figure class="wipe"><img src="images/daniela-dgrande.jpg" alt="Daniela D'Grande, CEO da F3 Parcerias" loading="lazy" /></figure>
         <figcaption><b>Daniela D'Grande</b><span>CEO da F3 Parcerias</span></figcaption>
+        <p class="rv">Com método, governança e acompanhamento constante, ajudamos nossos parceiros a expandir sua atuação e atingir novos níveis de resultado.</p>
       </div>
-      <p class="rv">Com método, governança e acompanhamento constante, ajudamos nossos parceiros a expandir sua atuação e atingir novos níveis de resultado.</p>
+      <p class="statement" id="statement">A F3 é uma operação especializada em <strong>estruturar, desenvolver e acelerar</strong> redes de vendas no mercado de consórcios. Atuamos como Master, oferecendo suporte completo para parceiros que desejam uma operação mais forte, organizada e orientada a performance.</p>
     </div>
   </div>
 </section>
 
 <!-- ========== O QUE ENTREGAMOS (abas) ========== -->
 <section class="deliver" id="benefits">
+  <svg class="deco chev r" style="top:30px;--dd:.1s" viewBox="0 0 100 200" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 -40 L 90.1 90.1 A 14 14 0 0 1 90.1 109.9 L -40 240"/></svg>
   <div class="wrap">
     <div class="head"><h2 class="sp bar" data-split>O que entregamos aos nossos parceiros</h2></div>
     <div class="stage" id="stage">
@@ -414,6 +424,7 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== POR QUE F3 ========== -->
 <section class="porque" id="por-que-f3">
+  <svg class="deco rect l" style="top:160px;--dd:.1s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
   <div class="wrap">
     <div class="head"><h2 class="sp bar" data-split>Por que estar na rede F3</h2></div>
     <div class="tiles">
@@ -429,7 +440,7 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== COMO FUNCIONA (cartões empilhados) ========== -->
 <section class="process" id="process">
-  <svg class="deco tr light" style="top:0;right:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
+  <svg class="deco chev r light" style="top:40px;--dd:.1s" viewBox="0 0 100 200" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 -40 L 90.1 90.1 A 14 14 0 0 1 90.1 109.9 L -40 240"/></svg>
   <div class="wrap">
     <div class="head"><h2 class="sp bar" data-split>Como você pode se tornar parceiro</h2></div>
     <ol class="stack">
@@ -444,6 +455,7 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== SOBRE ========== -->
 <section class="about" id="about">
+  <svg class="deco rect l b" style="top:180px;--dd:.1s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
   <div class="wrap about-grid">
     <div>
       <h2 class="sp bar" data-split>Transformamos potencial em performance.</h2>
@@ -457,6 +469,7 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== FAQ ========== -->
 <section class="faq" id="faq">
+  <svg class="deco rect r" style="top:100px;--dd:.1s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
   <div class="wrap faq-grid">
     <h2 class="sp bar" data-split>Dúvidas Frequentes</h2>
     <div class="rv">
@@ -470,7 +483,8 @@ section>.wrap{position:relative;z-index:1}
 
 <!-- ========== CHAMADA FINAL + FORMULÁRIO ========== -->
 <section class="contact" id="contact">
-  <svg class="deco tl" style="top:0;left:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg><svg class="deco br" style="bottom:0;right:0;--dd:.3s" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
+  <svg class="deco chev l" style="top:50px;--dd:.1s" viewBox="0 0 100 200" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 -40 L 90.1 90.1 A 14 14 0 0 1 90.1 109.9 L -40 240"/></svg>
+  <svg class="deco rect r b" style="top:260px;--dd:.4s" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path pathLength="1" d="M -40 100 H 78 A 22 22 0 0 0 100 78 V -40"/></svg>
   <div class="wrap contact-grid">
     <div>
       <h2 class="giant" id="giant" aria-label="Estruturar. Desenvolver. Acelerar."><span aria-hidden="true"><b style="--i:0">Estruturar.</b></span><span aria-hidden="true"><b style="--i:1">Desenvolver.</b></span><span class="o" aria-hidden="true"><b style="--i:2">Acelerar.</b></span></h2>
@@ -605,6 +619,16 @@ section>.wrap{position:relative;z-index:1}
   }
 
 
+  document.querySelectorAll('.deco').forEach(function(sv){var q=sv.querySelector('path').cloneNode();q.setAttribute('class','run');sv.appendChild(q)});
+  function fitDeco(){
+    document.querySelectorAll('.deco.rect').forEach(function(sv){
+      var r=sv.getBoundingClientRect(),sc=sv.parentElement.getBoundingClientRect(),k=r.width/100,flip=sv.classList.contains('b');
+      var L=flip?(sc.bottom-r.top-22*k):(r.top+78*k-sc.top);
+      var d='M -40 100 H 78 A 22 22 0 0 0 100 78 V '+(78-Math.max(L,0)/k).toFixed(1);
+      sv.querySelectorAll('path').forEach(function(q){q.setAttribute('d',d)});
+    });
+  }
+  fitDeco();window.addEventListener('resize',fitDeco);window.addEventListener('load',function(){fitDeco();setTimeout(fitDeco,800)});
   // revelação ao entrar na tela
   var els=document.querySelectorAll('.rv,.sp,.wipe,#giant,.deco');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
