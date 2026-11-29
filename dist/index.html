@@ -299,6 +299,19 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
   .js .giant.in span b{transform:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Linhas finas de canto arredondado (como nas artes do Instagram) ===== */
+.deco{position:absolute;z-index:0;width:clamp(200px,30vw,420px);height:auto;pointer-events:none;overflow:visible;color:var(--accent);opacity:.42}
+.deco path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.deco.light{color:#fff;opacity:.6}
+.deco.tr{transform:scaleX(-1)}.deco.bl{transform:scaleY(-1)}.deco.br{transform:scale(-1,-1)}
+section>.wrap{position:relative;z-index:1}
+.quem,.contact{position:relative;overflow:hidden}
+@media(max-width:700px){.deco{width:58vw;opacity:.32}.deco.light{opacity:.5}.hero .deco.br{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .js .deco path{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1) var(--dd,.1s)}
+  .js .deco.in path{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
@@ -332,6 +345,7 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 <main>
 <!-- ========== HERO ========== -->
 <section class="hero" id="hero">
+  <svg class="deco tl" style="top:96px;left:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg><svg class="deco br" style="top:330px;right:0;--dd:.35s" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
   <div class="wrap">
     <h1 class="sp" data-split>Master em expansão<br class="dbr" /> e <em class="hl">desenvolvimento de parceiros.</em></h1>
     <p class="lead rv" style="--d:.25s">Estrutura, suporte e estratégia para potencializar resultados em operações de consórcio.</p>
@@ -360,6 +374,7 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 
 <!-- ========== QUEM É A F3 ========== -->
 <section class="quem" id="quem-e-f3">
+  <svg class="deco br" style="bottom:40px;right:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
   <div class="wrap">
     <h2 class="sp bar" data-split>Quem é a F3</h2>
     <p class="statement" id="statement">A F3 é uma operação especializada em <strong>estruturar, desenvolver e acelerar</strong> redes de vendas no mercado de consórcios. Atuamos como Master, oferecendo suporte completo para parceiros que desejam uma operação mais forte, organizada e orientada a performance.</p>
@@ -414,6 +429,7 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 
 <!-- ========== COMO FUNCIONA (cartões empilhados) ========== -->
 <section class="process" id="process">
+  <svg class="deco tr light" style="top:0;right:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
   <div class="wrap">
     <div class="head"><h2 class="sp bar" data-split>Como você pode se tornar parceiro</h2></div>
     <ol class="stack">
@@ -454,6 +470,7 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 
 <!-- ========== CHAMADA FINAL + FORMULÁRIO ========== -->
 <section class="contact" id="contact">
+  <svg class="deco tl" style="top:0;left:0" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg><svg class="deco br" style="bottom:0;right:0;--dd:.3s" viewBox="0 0 440 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 259 H392 A47 47 0 0 0 439 212 V0"/></svg>
   <div class="wrap contact-grid">
     <div>
       <h2 class="giant" id="giant" aria-label="Estruturar. Desenvolver. Acelerar."><span aria-hidden="true"><b style="--i:0">Estruturar.</b></span><span aria-hidden="true"><b style="--i:1">Desenvolver.</b></span><span class="o" aria-hidden="true"><b style="--i:2">Acelerar.</b></span></h2>
@@ -589,7 +606,7 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 
 
   // revelação ao entrar na tela
-  var els=document.querySelectorAll('.rv,.sp,.wipe,#giant');
+  var els=document.querySelectorAll('.rv,.sp,.wipe,#giant,.deco');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
   else{
     var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
