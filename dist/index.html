@@ -259,6 +259,10 @@ footer ul{list-style:none;padding:0;display:grid;gap:12px;color:var(--ink-soft)}
 footer ul a,footer ul span{display:inline-flex;gap:10px;align-items:center}
 footer ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 footer ul i{color:var(--accent-ink);font-size:1.15rem}
+.copy-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.copy-row p{max-width:none}
+.dev a{font-weight:700;color:var(--ink);transition:color .25s}
+.dev a:hover{color:var(--accent-ink)}
 .copy{max-width:none;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft)}
 @media(min-width:900px){.foot-grid{grid-template-columns:1.2fr 1.4fr .8fr;gap:64px}}
 
@@ -331,8 +335,10 @@ footer ul i{color:var(--accent-ink);font-size:1.15rem}
 /* ===== Liderança ===== */
 .leaders{display:grid;gap:56px;margin-top:72px;align-items:start}
 @media(min-width:900px){.leaders{grid-template-columns:1fr 1fr;gap:48px}}
-.leader figure{border-radius:var(--r-card);overflow:hidden;background:var(--mute);position:relative;width:100%}
-.leader figure img{width:100%;height:auto;object-fit:contain}
+.leader figure{aspect-ratio:4/5;border-radius:var(--r-card);overflow:hidden;background:var(--mute);position:relative;width:100%}
+.leader figure img{width:100%;height:100%;object-fit:cover}
+.leader:nth-child(1) figure img{object-position:50% 12%}
+.leader:nth-child(2) figure img{object-position:42% 50%}
 .leader-body{margin-top:28px}
 .leader h3{font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:800}
 .leader .role{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:#FDE9D8;color:var(--accent-ink);font-family:var(--font-display);font-weight:700;font-size:.85rem}
@@ -736,7 +742,7 @@ section>.wrap{position:relative;z-index:1}
         </ul>
       </div>
     </div>
-    <p class="copy">© <span id="yr">2026</span> F3 Partners. Todos os direitos reservados.</p>
+    <div class="copy copy-row"><p>© <span id="yr">2026</span> F3 Partners. Todos os direitos reservados.</p><p class="dev">Desenvolvido por: <a href="https://hlsolutions.com.br" target="_blank" rel="noopener">hlsolutions.com.br</a></p></div>
   </div>
 </footer>
 
